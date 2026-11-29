@@ -106,7 +106,7 @@ public class PaintScreen extends Screen {
         })
                 .setSprite(GuiUtils.getResourceLocation("windows", "textures/paint/save.png")).setSize(20, 20).setPosition(0, y)
                 .setStyle(minedowsStyle).build());
-        y = height-58;
+        y = height-53;
 
         addRenderableWidget(new SliderBuilder(Component.translatable("minedows.paint.marker_size"), (s) -> {
             this.markerSize = (int) (1 + (19*s));
@@ -120,14 +120,14 @@ public class PaintScreen extends Screen {
                     AlinLib.LOG.log(s);
                     setColor((int)Long.parseLong(s.toUpperCase(), 16));}).setSize(120, 16).setPosition(264, height-16).setStyle(new AirStyle())));
 
-        int x = 44;
+        int x = 34;
         int finalX = x;
-        scroller = new VerticalConfigureScrolWidget(44, height, width-44, 4, Component.empty(), (s)->{
+        scroller = new VerticalConfigureScrolWidget(34, height, width-34, 4, Component.empty(), (s)->{
             scroller.innerHeight = 0;
             int i = 0;
             for (AbstractWidget widget : widgets) {
                 if (widget.visible) {
-                    widget.setPosition((finalX + (int) (scroller.innerHeight - scroller.scrollAmount())), height-58+(widget.getHeight()*i));
+                    widget.setPosition((finalX + (int) (scroller.innerHeight - scroller.scrollAmount())), height-53+(widget.getHeight()*i));
                     if(i == 1){
                         i=0;
                         scroller.innerHeight += (widget.getWidth());
@@ -136,99 +136,99 @@ public class PaintScreen extends Screen {
             }
         });
         addRenderableWidget(scroller);
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFFFFFFF));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF000000));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF7fb238));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFFf7e9a3));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFc7c7c7));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFFff0000));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFa0a0ff));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFFa7a7a7));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF007c00));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFFa4a8b8));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF976d4d));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF707070));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF4040ff));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF8f7748));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFfffcf5));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFFd87f33));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFb24cd8));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF6699d8));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFe5e533));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF7fcc19));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFf27fa5));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF4c4c4c));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF999999));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF4c7f99));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF7f3fb2));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF334cb2));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF664c33));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF667f33));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF993333));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF191919));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFfaee4d));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF5cdbd5));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF4a80ff));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF00d93a));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF815631));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF700200));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFd1b1a1));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF9f5224));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF95576c));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF706c8a));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFba8524));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF677535));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFa04d4e));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF392923));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF876b62));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF575c5c));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF7a4958));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF4c3e5c));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF4c3223));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF4c522a));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF8e3c2e));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF251610));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFbd3031));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF943f61));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF5c191d));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF167e86));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF3a8e8c));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF562c3e));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFF14b485));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF646464));
-        x+=20;
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y), 0xFFd8af93));
-        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(20, 20).setPosition(x, y+20), 0xFF7fa796));
-        x+=20;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFFFFFFF));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF000000));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF7fb238));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFFf7e9a3));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFc7c7c7));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFFff0000));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFa0a0ff));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFFa7a7a7));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF007c00));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFFa4a8b8));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF976d4d));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF707070));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF4040ff));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF8f7748));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFfffcf5));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFFd87f33));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFb24cd8));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF6699d8));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFe5e533));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF7fcc19));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFf27fa5));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF4c4c4c));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF999999));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF4c7f99));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF7f3fb2));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF334cb2));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF664c33));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF667f33));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF993333));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF191919));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFfaee4d));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF5cdbd5));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF4a80ff));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF00d93a));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF815631));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF700200));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFd1b1a1));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF9f5224));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF95576c));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF706c8a));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFba8524));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF677535));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFa04d4e));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF392923));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF876b62));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF575c5c));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF7a4958));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF4c3e5c));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF4c3223));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF4c522a));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF8e3c2e));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF251610));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFbd3031));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF943f61));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF5c191d));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF167e86));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF3a8e8c));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF562c3e));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFF14b485));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF646464));
+        x+=15;
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y), 0xFFd8af93));
+        widgets.add(new ButtonColor(new ButtonBuilder(Component.empty(), (s) -> setColor(((ButtonColor) s).color)).setSize(15, 15).setPosition(x, y+15), 0xFF7fa796));
+        x+=15;
         colorsMaxWidth = x;
         addWidgetsToScroller(widgets, scroller);
         resize();
@@ -343,8 +343,8 @@ public class PaintScreen extends Screen {
                 guiGraphics.text(font, String.format("%sx%s %s", xm, ym, isDragging()), i + 2, j - 9, 0xFF000000, false);
             guiGraphics.fill(i - (getMarkerSize()-1), j - (getMarkerSize()-1), i + (getMarkerSize()+1), j + (getMarkerSize()+1), 0xFF000000);
         }
-        WindowUtils.welcomeToWhiteSpace(guiGraphics, 2, height-58, 40, 40);
-        guiGraphics.fill(3, height-57, 41, height-19, panColor);
+        WindowUtils.welcomeToWhiteSpace(guiGraphics, 2, height-53, 30, 30);
+        guiGraphics.fill(3, height-52, 31, height-24, panColor);
 
         if(isWihxhxMode) guiGraphics.blit(RenderPipelines.GUI_TEXTURED,  GuiUtils.getResourceLocation("windows", "textures/paint/wihxhx.png"), 2, height-16, 0, 0, 16, 16, 16, 16);
         else if(isPickMode) guiGraphics.blit(RenderPipelines.GUI_TEXTURED,  GuiUtils.getResourceLocation("windows", "textures/paint/pick.png"), 2, height-16, 0, 0, 16, 16, 16, 16);
@@ -380,7 +380,7 @@ public class PaintScreen extends Screen {
                 GuiEventListener selected = null;
                 for (GuiEventListener guiEventListener : this.children()) {
                     if (scroller != null && scroller.widgets.contains(guiEventListener)) {
-                        if (d >= 44 && d <= width) {
+                        if (d >= 34 && d <= width) {
                             if (guiEventListener.mouseClicked(
                                     //#if MC >= 12110
                                     mouseButtonEvent, b
@@ -652,7 +652,7 @@ public class PaintScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
         super.extractRenderState(guiGraphics, i, j, f);
-        guiGraphics.enableScissor(44, 0, width, height);
+        guiGraphics.enableScissor(34, 0, width, height);
         if (scroller != null) for (AbstractWidget widget : scroller.widgets) widget.extractRenderState(guiGraphics, i, j, f);
         guiGraphics.disableScissor();
     }

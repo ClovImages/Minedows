@@ -78,6 +78,19 @@ public class WordPad extends Screen {
     private ItemStack book;
     private InteractionHand hand;
     private List<String> pages = Lists.newArrayList();
+    public WordPad(Path path){
+        this();
+        try{
+            JsonArray jsonArray = GsonHelper.parseArray(Files.readString(path));
+            int i = 0;
+            for(JsonElement jsonElement : jsonArray){
+                pages.set(i, jsonElement.isJsonNull() ? null : jsonElement.getAsString());
+                i++;
+            }
+        } catch (Exception ex){
+            ex.printStackTrace();
+        }
+    }
     public WordPad(final Player owner, final ItemStack book, final InteractionHand hand, final WritableBookContent content){
         this();
         this.pages = Lists.newArrayList();

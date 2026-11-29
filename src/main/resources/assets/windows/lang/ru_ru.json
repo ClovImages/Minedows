@@ -170,5 +170,13 @@
   "minedows.wordpad.open_from_game": "Импортировать книгу",
   "minedows.wordpad.save": "Сохранить (Зажмите CTRL для .book файла)",
   "minedows.wordpad.wrong_book": "Возникла проблема с книгой",
-  "minedows.wordpad.save.filter_description": "Minedows WordPad Книга"
+  "minedows.wordpad.save.filter_description": "Minedows WordPad Книга",
+
+  "minedows.run": "Выполнить",
+  "minedows.run.description": "Введите имя программы, папки, документа или ресурса Интернета, которые требуется открыть.",
+  "minedows.run.open": "Открыть",
+  "minedows.run.error": "Не удаётся найти \"%s\".\nПроверьте, правильно ли указано имя и повторите попытку.",
+
+  "minedows.minesweeper": "Сапёр",
+  "minedows.minesweeper.reset": "Начать новую игру?"
 }

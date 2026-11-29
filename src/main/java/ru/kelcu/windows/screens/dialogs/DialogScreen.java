@@ -93,7 +93,7 @@ public class DialogScreen extends AbstractWindowedScreen {
 
     @Override
     public int height() {
-        return 40 + (Minecraft.getInstance().font.lineHeight+3)*Minecraft.getInstance().font.split(message, width-20).size();
+        return 60 + (Minecraft.getInstance().font.lineHeight+3)*Minecraft.getInstance().font.split(message, width()-20).size();
     }
 
     @Override

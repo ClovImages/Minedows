@@ -27,6 +27,7 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 //#endif
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -52,6 +53,7 @@ import ru.kelcu.windows.screens.apps.for_arts.FakeAudioPlayerScreen;
 import ru.kelcu.windows.screens.apps.wordpad.WordPad;
 import ru.kelcu.windows.screens.components.LabelWidget;
 import ru.kelcu.windows.screens.components.VerticalConfigureScrolWidget;
+import ru.kelcu.windows.screens.games.minesweeper.Minesweeper;
 import ru.kelcu.windows.screens.options.ControlPanelScreen;
 import ru.kelcu.windows.screens.options.SoundMixerScreen;
 import ru.kelcu.windows.utils.*;
@@ -217,6 +219,7 @@ public class DesktopScreen extends Screen {
         apps.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("minedows.control"), GuiUtils.getResourceLocation("windows", "textures/start/icons/computer_gear.png"), new WindowBuilder().setSize(325, 240).setScreen(new ControlPanelScreen()).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/computer_gear.png"))));
         apps.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("minedows.notepad"), GuiUtils.getResourceLocation("windows", "textures/start/icons/notepad.png"), new WindowBuilder().setSize(325, 240).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/notepad.png")).setScreen(new NotepadScreen())));
         apps.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("minedows.explorer"), GuiUtils.getResourceLocation("windows", "textures/start/icons/folder.png"), new WindowBuilder().setScreen(new ExplorerScreen()).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/folder.png"))));
+        apps.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("minedows.minesweeper"), GuiUtils.getResourceLocation("windows", "textures/start/icons/minesweeper.png"), new WindowBuilder().setScreen(new Minesweeper()).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/minesweeper.png"))));
         apps.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("minedows.wordpad"), GuiUtils.getResourceLocation("windows", "textures/start/icons/wordpad.png"), new WindowBuilder().setScreen(new WordPad()).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/wordpad.png"))));
         apps.add(new Action(() ->
             addWindow(new WindowBuilder().setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/minecraft.png"))
@@ -325,6 +328,7 @@ public class DesktopScreen extends Screen {
         if (Windows.isModMenuInstalled() || Windows.isCatalogueInstalled()) {
             apps.add(new Action(Action.Type.OPEN_SCREEN, (Windows.isModMenuInstalled() ? ModMenuActions.getModText() : Windows.isCatalogueInstalled() ? Component.translatable("catalogue.gui.mod_list") : Component.empty()), GuiUtils.getResourceLocation("windows", "textures/start/icons/cmd.png"), ModMenuActions.getScreen()));
         }
+        apps.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("minedows.minesweeper"), GuiUtils.getResourceLocation("windows", "textures/start/icons/minesweeper.png"), new WindowBuilder().setScreen(new Minesweeper()).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/minesweeper.png"))));
         apps.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("minedows.paint"), GuiUtils.getResourceLocation("windows", "textures/start/icons/paint.png"), new WindowBuilder().setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/paint.png")).setScreen(new PaintScreen())));
         apps.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("minedows.calc"), GuiUtils.getResourceLocation("windows", "textures/start/icons/calc.png"), new WindowBuilder().setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/calc.png")).setResizable(false).setSize(206, 165).setScreen(new CalcScreen())));
         apps.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("minedows.explorer"), GuiUtils.getResourceLocation("windows", "textures/start/icons/folder.png"), new WindowBuilder().setScreen(new ExplorerScreen()).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/folder.png"))));
@@ -368,8 +372,8 @@ public class DesktopScreen extends Screen {
                 if(this.minecraft.hasSingleplayerServer() && !this.minecraft.getSingleplayerServer().isPublished())
                     title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("options.worldOptions.title"), GuiUtils.getResourceLocation("windows", "textures/start/icons/world_network.png"), new WorldOptionsScreen(null, minecraft.level)));
             } else {
-                title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("menu.online"), GuiUtils.getResourceLocation("windows", "textures/start/icons/realms.png"), new RealmsMainScreen(null)));
-                title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("multiplayer.title"), GuiUtils.getResourceLocation("windows", "textures/start/icons/world_network.png"), new JoinMultiplayerScreen(null)));
+                if(Minecraft.getInstance().allowsRealms()) title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("menu.online"), GuiUtils.getResourceLocation("windows", "textures/start/icons/realms.png"), new RealmsMainScreen(null)));
+                if(Minecraft.getInstance().allowsMultiplayer()) title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("multiplayer.title"), GuiUtils.getResourceLocation("windows", "textures/start/icons/world_network.png"), new JoinMultiplayerScreen(null)));
                 title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("title.singleplayer"), GuiUtils.getResourceLocation("windows", "textures/start/icons/world.png"), new SelectWorldScreen(null)));
             }
             links.put("2", title);
@@ -407,8 +411,8 @@ public class DesktopScreen extends Screen {
                 if(this.minecraft.hasSingleplayerServer() && !this.minecraft.getSingleplayerServer().isPublished())
                     title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("options.worldOptions.title"), GuiUtils.getResourceLocation("windows", "textures/start/icons/world_network.png"), new WorldOptionsScreen(null, minecraft.level)));
             } else {
-                title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("menu.online"), GuiUtils.getResourceLocation("windows", "textures/start/icons/realms.png"), new RealmsMainScreen(null)));
-                title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("multiplayer.title"), GuiUtils.getResourceLocation("windows", "textures/start/icons/world_network.png"), new JoinMultiplayerScreen(null)));
+                if(Minecraft.getInstance().allowsRealms()) title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("menu.online"), GuiUtils.getResourceLocation("windows", "textures/start/icons/realms.png"), new RealmsMainScreen(null)));
+                if(Minecraft.getInstance().allowsMultiplayer()) title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("multiplayer.title"), GuiUtils.getResourceLocation("windows", "textures/start/icons/world_network.png"), new JoinMultiplayerScreen(null)));
                 title.add(new Action(Action.Type.OPEN_SCREEN, Component.translatable("title.singleplayer"), GuiUtils.getResourceLocation("windows", "textures/start/icons/world.png"), new SelectWorldScreen(null)));
             }
             links.put("1", title);
@@ -456,17 +460,12 @@ public class DesktopScreen extends Screen {
                 xA = Math.max(55+font.width(action.title), xA);
             }
         }
-        isFirst = true;
         for(String category : apps.keySet()){
             ArrayList<Action> actions = categories.get(category);
             if(actions.isEmpty()) continue;
-            if(isFirst) isFirst = false;
-            else {
-                yL +=8;
-            }
             for(Action action : actions){
                 yL += 14;
-                xL = Math.max(6+font.width(action.title), xL);
+                xL = Math.max(26+font.width(action.title), xL);
             }
         }
         categoryes = xA;
@@ -561,6 +560,25 @@ public class DesktopScreen extends Screen {
                 y+= 34;
                 guiGraphics.fill(0, y, appss, y+startMenuHeight, 0xFFFFFFFF);
                 guiGraphics.fill(appss, y, appss+categoryes, y+startMenuHeight, 0xFFccdef3);
+                // -=-=-=-=-=-
+                int yb = height - (taskbarSize) - 21;
+                int xb = startMenuWidth-22;
+                boolean bl = xb < mouseX && mouseX < xb+14 && yb < mouseY && mouseY < yb+14;
+                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", "button"), 14, 14, 0, 0, xb, yb, 14, 14, bl ? SELFISH : GROUPIE);
+                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", "textures/start/icons/menu/shutdown.png"), xb+1, yb+1, 0, 0, 12, 12, 12, 12);
+                if(bl) guiGraphics.setTooltipForNextFrame(Component.translatable("minedows.start.stop"), mouseX, mouseY);
+                xb -= 18;
+                bl = xb < mouseX && mouseX < xb+14 && yb < mouseY && mouseY < yb+14;
+                if (Minecraft.getInstance().level != null) {
+                    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", "button"), 14, 14, 0, 0, xb, yb, 14, 14, bl ? CONVICT : SEABIRD);
+                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", "textures/start/icons/menu/logoff.png"), xb+1, yb+1, 0, 0, 12, 12, 12, 12);
+                    if(bl) guiGraphics.setTooltipForNextFrame(Component.translatable("minedows.start.disconnect"), mouseX, mouseY);
+                    xb -= 18;
+                    bl = xb < mouseX && mouseX < xb+14 && yb < mouseY && mouseY < yb+14;
+                    guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", "button"), 14, 14, 0, 0, xb, yb, 14, 14, bl ? CPM_GREEN : SEADRIVE);
+                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", "textures/start/icons/menu/login.png"), xb+1, yb+1, 0, 0, 12, 12, 12, 12);
+                    if(bl) guiGraphics.setTooltipForNextFrame(Component.translatable("minedows.start.resume"), mouseX, mouseY);
+                }
             }
             boolean isFirst = true;
             int yA = y+startMenuHeight-3;
@@ -590,13 +608,6 @@ public class DesktopScreen extends Screen {
                 for (String category : apps.keySet()) {
                     ArrayList<Action> actions = apps.get(category);
                     if (actions.isEmpty()) continue;
-                    if (isFirst) isFirst = false;
-                    else {
-                        yAp -= 5;
-                        guiGraphics.fill(5+appss, yA, startMenuWidth - 4, yA + 2, 0x1E1E1E1E);
-                        guiGraphics.fill(5+appss, yA, startMenuWidth - 4, yA + 1, 0x1E1E1E1E);
-                        yAp -= 3;
-                    }
                     for (Action action : actions) {
                         yAp -= 14;
                         boolean focused = 3 < mouseX && mouseX < 3 + appss - 4 && yAp < mouseY && mouseY < yAp + 12;
@@ -605,7 +616,6 @@ public class DesktopScreen extends Screen {
                         guiGraphics.text(font, Component.empty().append(action.title).withStyle(Style.EMPTY.withUnderlined(focused)), 20, yAp + (6 - (font.lineHeight / 2)), ControlPanelScreen.nothingStyle.getTextColor(true), false);
                     }
                 }
-                isFirst = true;
                 for (String category : categories.keySet()) {
                     ArrayList<Action> actions = categories.get(category);
                     if (actions.isEmpty()) continue;
@@ -960,6 +970,10 @@ public class DesktopScreen extends Screen {
         int j = keyEvent.keycode();
         int k = keyEvent.modifiers();
         //#endif
+        if(minecraft.hasControlDown()){
+            if(i == InputConstants.KEY_R)
+                addWindow(new WindowBuilder().setScreen(new RunScreen()).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/run.png")).setPosition(0, height-taskbarSize-130).setSize(300, 130).setResizable(false).setButtons(1).build());
+        }
         if(windows.isEmpty()) return super.keyPressed(
                 //#if MC < 12110
                 //$$i, j, k
@@ -1211,7 +1225,8 @@ public class DesktopScreen extends Screen {
             }
         }
         int yS = height - (taskbarSize-3) - startMenuHeight-30;
-        if(startMenuShowed && 0 < d && d < startMenuWidth && yS < e && e < yS+startMenuHeight){
+        int ex = Windows.config.getBoolean("ENABLE_CLASSIC_STYLE", false) ? 0 : 30;
+        if(startMenuShowed && 0 < d && d < startMenuWidth && yS < e && e < yS+startMenuHeight+ex){
             HashMap<String, ArrayList<Action>> categories = getActionsMainMenu();
             HashMap<String, ArrayList<Action>> apps = getAppsActionMainMenu();
             if(Windows.config.getBoolean("ENABLE_CLASSIC_STYLE", false)) {
@@ -1251,10 +1266,6 @@ public class DesktopScreen extends Screen {
                 for (String category : apps.keySet()) {
                     ArrayList<Action> actions = apps.get(category);
                     if (actions.isEmpty()) continue;
-                    if (isFirst) isFirst = false;
-                    else {
-                        yAp -= 8;
-                    }
                     for (Action action : actions) {
                         yAp -= 14;
                         if (xa < d && d < xa+appss - 4 && yAp < e && e < yAp + 12) {
@@ -1265,7 +1276,6 @@ public class DesktopScreen extends Screen {
                         }
                     }
                 }
-                isFirst = true;
                 for (String category : categories.keySet()) {
                     ArrayList<Action> actions = categories.get(category);
                     if (actions.isEmpty()) continue;
@@ -1281,6 +1291,33 @@ public class DesktopScreen extends Screen {
                             Windows.executeAction(action);
                             return true;
                         }
+                    }
+                }
+                int yb = height - (taskbarSize) - 21;
+                int xb = startMenuWidth-22;
+                boolean bl = xb < d && d < xb+14 && yb < e && e < yb+14;
+                if(bl) {
+                    SoundUtils.click();
+                    startMenuShowed = false;
+                    Minecraft.getInstance().stop();
+                    return true;
+                }
+                xb -= 18;
+                bl = xb < d && d < xb+14 && yb < e && e < yb+14;
+                if (Minecraft.getInstance().level != null) {
+                    if(bl) {
+                        SoundUtils.click();
+                        startMenuShowed = false;
+                        Minecraft.getInstance().getReportingContext().draftReportHandled(Minecraft.getInstance(), Minecraft.getInstance().gui.screen(), () -> Minecraft.getInstance().disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE), true);
+                        return true;
+                    }
+                    xb -= 18;
+                    bl = xb < d && d < xb+14 && yb < e && e < yb+14;
+                    if(bl) {
+                        SoundUtils.click();
+                        startMenuShowed = false;
+                        Minecraft.getInstance().gui.setScreen(null);
+                        return true;
                     }
                 }
             }

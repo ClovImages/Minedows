@@ -18,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import ru.kelcu.windows.Windows;
 import ru.kelcu.windows.components.Action;
+import ru.kelcu.windows.screens.apps.wordpad.WordPad;
 import ru.kelcu.windows.screens.components.LabelWidget;
 import ru.kelcu.windows.screens.options.ControlPanelScreen;
 import ru.kelcu.windows.utils.MediaType;
@@ -266,9 +267,12 @@ public class ExplorerScreen extends Screen {
                                 String type = args.length == 1 ? "" : MediaType.getByExtension(args[args.length-1]) == null ? "" : MediaType.getByExtension(args[args.length-1]).getMIME().split("/")[0];
                                 if(f.getName().toLowerCase().endsWith(".exe") || f.getName().toLowerCase().endsWith(".appimage") || f.getName().toLowerCase().endsWith(".app")) type = "exe";
                                 else if(f.getName().toLowerCase().endsWith(".lnk")) type = "link";
+                                else if(f.getName().toLowerCase().endsWith(".book")) type = "book";
                                 switch (type){
                                     case "text" -> widgets.add(new LabelWidget(-50, 0, 40, new Action(Action.Type.OPEN_SCREEN
                                             , Component.literal(fsv.getSystemDisplayName(f)), GuiUtils.getResourceLocation("windows", "textures/start/icons/txt.png"), new NotepadScreen(f.toPath()))));
+                                    case "book" -> widgets.add(new LabelWidget(-50, 0, 40, new Action(Action.Type.OPEN_SCREEN
+                                            , Component.literal(fsv.getSystemDisplayName(f)), GuiUtils.getResourceLocation("minecraft", "textures/item/written_book.png"), new WordPad(f.toPath()))));
                                     case "video", "audio" -> widgets.add(new LabelWidget(-50, 0, 40, new Action(() -> Blaze3D.openPath(f.toPath())
                                             , Component.literal(fsv.getSystemDisplayName(f)), GuiUtils.getResourceLocation("windows", "textures/start/icons/video.png"))));
                                     case "image" -> widgets.add(new LabelWidget(-50, 0, 40, new Action(() -> Blaze3D.openPath(f.toPath())
@@ -473,7 +477,7 @@ public class ExplorerScreen extends Screen {
         else {
             if (!urls.getOrDefault(file, false)) {
                 urls.put(file, true);
-                Identifier identifier = GuiUtils.getResourceLocation("clovrer", String.format("file_%s_%s", Math.random(), System.currentTimeMillis()));
+                Identifier identifier = GuiUtils.getResourceLocation("clovrer", String.format("file_%s_%s", Math.random(), System.currentTimeMillis()).toLowerCase());
                 resourceLocationMap.put(file, identifier);
                 new Thread(() -> {
                     FileSystemView fsv = FileSystemView.getFileSystemView();

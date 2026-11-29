@@ -183,5 +183,13 @@
   "minedows.wordpad.open_from_game": "Import Book",
   "minedows.wordpad.save": "Save (press CTRL to .book file)",
   "minedows.wordpad.wrong_book": "There is a problem with the book",
-  "minedows.wordpad.save.filter_description": "Minedows WordPad Book"
+  "minedows.wordpad.save.filter_description": "Minedows WordPad Book",
+
+  "minedows.run": "Run",
+  "minedows.run.description": "Type the name of a program, folder, document, or Internet resource, and Minedows will open it for you.",
+  "minedows.run.open": "Open",
+  "minedows.run.error": "Cannot find \"%s\".\nCheck that the name is entered correctly and try again.",
+
+  "minedows.minesweeper": "Minesweeper",
+  "minedows.minesweeper.reset": "Start a new game?"
 }
