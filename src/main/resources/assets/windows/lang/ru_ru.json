@@ -98,6 +98,11 @@
   "minedows.control.title": "Заголовок",
   "minedows.control.title.color_start": "Начало",
   "minedows.control.title.color_end": "Конец",
+
+  "minedows.control.games": "Игры",
+  "minedows.system_options.description": "Более гибкие настройки Minedows",
+  "minedows.themes.editor.description": "Кастомизируйте свою систему под себя",
+
   "minedows.system_options.ui": "Пользовательский интерфейс",
   "minedows.system_options.other.enable_new_ui": "Включить новый игровой интерфейс",
   "minedows.system_options.other.death": "Включить редизайн экрана смерти",
@@ -178,5 +183,9 @@
   "minedows.run.error": "Не удаётся найти \"%s\".\nПроверьте, правильно ли указано имя и повторите попытку.",
 
   "minedows.minesweeper": "Сапёр",
-  "minedows.minesweeper.reset": "Начать новую игру?"
+  "minedows.minesweeper.reset": "Начать новую игру?",
+  "minedows.minesweeper.mode": "Режим",
+  "minedows.minesweeper.mode.beginner": "Новичок (%sx%s %sm.)",
+  "minedows.minesweeper.mode.intermediate": "Любитель (%sx%s %sm.)",
+  "minedows.minesweeper.mode.expert": "Профессионал (%sx%s %sm.)"
 }

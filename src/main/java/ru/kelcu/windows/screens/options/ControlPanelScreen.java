@@ -21,6 +21,7 @@ import ru.kelcu.windows.screens.apps.ExplorerScreen;
 import ru.kelcu.windows.screens.components.LabelConfWidget;
 import ru.kelcu.windows.screens.components.LabelWidget;
 import ru.kelcu.windows.screens.components.alinlib.ButtonBoolean;
+import ru.kelcu.windows.screens.games.minesweeper.Minesweeper;
 import ru.kelcu.windows.screens.info.WindowsVersion;
 import ru.kelcu.windows.screens.options.theme.ThemeEditorScreen;
 import ru.kelcu.windows.style.NothingStyle;
@@ -97,10 +98,12 @@ public class ControlPanelScreen extends Screen {
         widgetss = new ArrayList<>();
         int oneLine = 0;
         boolean isFirst = true;
+        int w = (width-fX-25) / 2;
+        boolean ol = w < 200 && type == Type.START_PAGE;
         if(widgetsList != null) widgetss.addAll(widgetsList);
         else if(builder != null) widgetss.addAll(builder.widgets);
         else if(type == Type.START_PAGE){
-            int w = (width-fX-25) / 2;
+            if(ol) w= (width-fX-20);
             int y = 4;
             widgetss.add(new TextBuilder(Component.translatable("minedows.control.description")).setAlign(TextBuilder.ALIGN.LEFT).setType(TextBuilder.TYPE.MESSAGE)
                     .setStyle(anotherNothingStyle)
@@ -116,7 +119,8 @@ public class ControlPanelScreen extends Screen {
                     .setStyle(anotherNothingStyle)
                     .setPosition(x, y)
                     .setSize(w, 36)));
-            x += w+10;
+            if(ol) y+=31;
+                else x += w+10;
             widgetss.add(new ControlButton(new ButtonBuilder(Component.translatable("minedows.themes.editor"), (b) -> {
                 DesktopScreen.addWindow(new WindowBuilder().setScreen(new ThemeEditorScreen()).setSize(625, 398).setResizable(false).setIcon(GuiUtils.getResourceLocation("windows","textures/start/icons/themes.png")).build());
 
@@ -126,7 +130,8 @@ public class ControlPanelScreen extends Screen {
                     .setStyle(anotherNothingStyle)
                     .setSize(w, 36)
                     .setPosition(x, y)));
-            x = fX; y+=31;
+            if(ol) y+=31;
+            else {x = fX; y+=31;}
             widgetss.add(new ControlButton(new ButtonBuilder(Component.translatable("minedows.control.label"), (b) -> {
                 minecraft.gui.setScreen(new ControlPanelScreen(Type.LABELS, getLabels()));
 
@@ -136,7 +141,8 @@ public class ControlPanelScreen extends Screen {
                     .setStyle(anotherNothingStyle)
                     .setPosition(x, y)
                     .setSize(w, 36)));
-            x += w+10;
+            if(ol) y+=31;
+            else x += w+10;
             widgetss.add(new ControlButton(new ButtonBuilder(Component.translatable("minedows.control.auto_run"), (b) -> {
                 minecraft.gui.setScreen(new ControlPanelScreen(Type.LABELS, getAutoStart()));
             })
@@ -145,7 +151,8 @@ public class ControlPanelScreen extends Screen {
                     .setStyle(anotherNothingStyle)
                     .setPosition(x, y)
                     .setSize(w, 36)));
-            x = fX; y+=31;
+            if(ol) y+=31;
+            else {x = fX; y+=31;}
             oneLine = 2;
         }
         int y = 4;
@@ -180,7 +187,7 @@ public class ControlPanelScreen extends Screen {
                     if(type == Type.LABELS || type == Type.START_PAGE){
                         widget.setY(5 + (int) (scroller.innerHeight - scroller.scrollAmount()));
                         currentPos++;
-                        if(currentPos == finalOneLine || widget instanceof TextBox) {
+                        if(currentPos == finalOneLine || widget instanceof TextBox || ol) {
                             scroller.innerHeight += (lastHeight+10);
                             currentPos = 0;
                         }
@@ -226,6 +233,12 @@ public class ControlPanelScreen extends Screen {
             control.addValue(new ButtonBuilder(Component.translatable("minedows.control.auto_run"), (b) -> {
                 minecraft.gui.setScreen(new ControlPanelScreen(Type.LABELS, getAutoStart()));
             }).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/executable.png"))
+                    .setCentered(false)
+                    .setStyle(ControlPanelScreen.nothingStyle)
+                    .setSize(150, 16));
+            control.addValue(new ButtonBuilder(Component.translatable("minedows.control.games"), (b) -> {
+                minecraft.gui.setScreen(new ControlPanelScreen(Type.LINES, getGamesOptions()));
+            }).setIcon(GuiUtils.getResourceLocation("windows", "textures/start/icons/minesweeper.png"))
                     .setCentered(false)
                     .setStyle(ControlPanelScreen.nothingStyle)
                     .setSize(150, 16));
@@ -376,6 +389,16 @@ public class ControlPanelScreen extends Screen {
 //        builder.addWidget(new HorizontalRuleBuilder(Component.translatable("minedows.system_options.for_arts")).setStyle(ControlPanelScreen.nothingStyle))
 //                .addWidget(new TextBuilder(Component.translatable("minedows.system_options.for_arts.description")).setType(TextBuilder.TYPE.BLOCKQUOTE))
 //                .addWidget(new ButtonBooleanBuilder(Component.translatable("minedows.system_options.for_arts.enable"), false).setConfig(Windows.config, "enable_art_programms").setStyle(Windows.minedowsStyle));
+        return builder;
+    }
+    public ConfigScreenBuilder getGamesOptions(){
+        ConfigScreenBuilder builder = new ConfigScreenBuilder(null, Component.translatable("minedows.system_options")).setType(ControlPanelScreen.nothingStyle);
+        builder.addWidget(new HorizontalRuleBuilder(Component.translatable("minedows.minesweeper")).setStyle(ControlPanelScreen.nothingStyle))
+                .addWidget(new SelectorBuilder(Component.translatable("minedows.minesweeper.mode")).setList(new String[]{
+                        Component.translatable("minedows.minesweeper.mode.beginner", Minesweeper.Mode.Beginner.width,Minesweeper.Mode.Beginner.height,Minesweeper.Mode.Beginner.mines).getString(),
+                        Component.translatable("minedows.minesweeper.mode.intermediate", Minesweeper.Mode.Intermediate.width,Minesweeper.Mode.Intermediate.height,Minesweeper.Mode.Intermediate.mines).getString(),
+                        Component.translatable("minedows.minesweeper.mode.expert", Minesweeper.Mode.Expert.width,Minesweeper.Mode.Expert.height,Minesweeper.Mode.Expert.mines).getString()
+                }).setValue(0).setConfig(Windows.config, "minesweeper.mode"));
         return builder;
     }
     public ConfigScreenBuilder getBrowserOption(){

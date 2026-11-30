@@ -155,38 +155,6 @@ public class BackgroundSettings extends Screen {
                     .build());
             y+=20;
         }
-        widgets.add(new ButtonBuilder(Component.translatable("minedows.control.background.wallpaper.image"), (s) -> {
-            if(
-                    //#if MC >= 12110
-                    Minecraft.getInstance().
-                    //#endif
-                    hasShiftDown()){
-                WallpaperUtil.fluffy();
-                Windows.config.setString("WALLPAPER.FILE", "fluffy_forever");
-            } else {
-                String file = Windows.config.getString("WALLPAPER.FILE", "");
-                if(file.isEmpty()) file = openTrackEditor();
-                try {
-                    if(file.isBlank() || file.equals("fluffy_forever")){
-                        WallpaperUtil.fluffy();
-                        Windows.config.setString("WALLPAPER.FILE", "fluffy_forever");
-                        Windows.config.setNumber("WALLPAPER.TYPE", 3);
-                    } else {
-                        WallpaperUtil.loadFileWallpaper(Path.of(file));
-                        Windows.config.setString("WALLPAPER.FILE", file);
-                        Windows.config.setNumber("WALLPAPER.TYPE", 3);
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        })
-                .setIcon(Identifier.fromNamespaceAndPath("windows", "textures/start/icons/image.png"))
-                .setCentered(false)
-                .setSize(((width-40)/2), 16)
-                .setPosition(x+15, y)
-                .setStyle(airStyle)
-                .build());
         addWidgetsToScroller(widgets);
     }
 

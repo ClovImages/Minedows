@@ -99,6 +99,11 @@
   "minedows.control.title": "Title",
   "minedows.control.title.color_start": "Initial",
   "minedows.control.title.color_end": "Final",
+
+  "minedows.control.games": "Games",
+  "minedows.system_options.description": "More Flexible Minedows Settings",
+  "minedows.themes.editor.description": "Customize your system to suit your needs",
+
   "minedows.system_options.ui": "UI",
   "minedows.system_options.other.enable_new_ui": "Enable new Game UI",
   "minedows.system_options.other.death": "Enable redesign for Death Screen",
@@ -191,5 +196,9 @@
   "minedows.run.error": "Cannot find \"%s\".\nCheck that the name is entered correctly and try again.",
 
   "minedows.minesweeper": "Minesweeper",
-  "minedows.minesweeper.reset": "Start a new game?"
+  "minedows.minesweeper.reset": "Start a new game?",
+  "minedows.minesweeper.mode": "Mode",
+  "minedows.minesweeper.mode.beginner": "Beginner (%sx%s %sm.)",
+  "minedows.minesweeper.mode.intermediate": "Intermediate (%sx%s %sm.)",
+  "minedows.minesweeper.mode.expert": "Expert (%sx%s %sm.)"
 }

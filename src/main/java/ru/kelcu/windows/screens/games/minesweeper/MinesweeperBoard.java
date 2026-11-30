@@ -77,7 +77,6 @@ public final class MinesweeperBoard {
         long ms = (phase == Phase.PLAYING)
                 ? elapsedMillis + (System.currentTimeMillis() - startedAtMillis)
                 : frozenMillis;
-        // В XP табло трёхзначное, 999 — потолок
         return (int) Math.min(999, ms / 1000);
     }
 
@@ -98,10 +97,6 @@ public final class MinesweeperBoard {
         }
     }
 
-    /**
-     * Визуальное «вжимание» клетки: экран зовёт при нажатии ЛКМ и отпускании.
-     * Возвращает true, если клетка валидна для этого (иначе UI сбросит подсветку).
-     */
     public boolean pressCell(int x, int y) {
         lastClickX = x;
         lastClickY = y;
@@ -118,7 +113,6 @@ public final class MinesweeperBoard {
         }
     }
 
-    /** Левый клик. */
     public void reveal(int x, int y) {
         if (phase == Phase.WON || phase == Phase.LOST || !inBounds(x, y)) return;
         Cell c = cells[y][x];
@@ -140,7 +134,6 @@ public final class MinesweeperBoard {
         checkWin();
     }
 
-    /** Chord: клик по открытой цифре — открыть всех соседей, если флагов вокруг столько же. */
     public void chord(int x, int y) {
         if (phase != Phase.PLAYING || !inBounds(x, y)) return;
         Cell c = cells[y][x];
@@ -167,7 +160,6 @@ public final class MinesweeperBoard {
         checkWin();
     }
 
-    /** Правый клик: флаг → (вопросик) → пусто. */
     public void cycleFlag(int x, int y) {
         if (phase == Phase.WON || phase == Phase.LOST || !inBounds(x, y)) return;
         Cell c = cells[y][x];
@@ -183,7 +175,6 @@ public final class MinesweeperBoard {
         }
     }
 
-    /** Новая игра по клику на смайлик. Сбрасываем всё на месте, без пересоздания объекта. */
     public void reset() {
         phase = Phase.READY;
         totalMines = totalMines; // если захотите менять сложность — делайте новый экземпляр
@@ -204,7 +195,6 @@ public final class MinesweeperBoard {
         }
     }
 
-    /** Смайлик: что рисовать. */
     public Face getFace() {
         return switch (phase) {
             case WON -> Face.WIN;
@@ -220,12 +210,6 @@ public final class MinesweeperBoard {
                 && cells[lastClickY][lastClickX].pressedByHold;
     }
 
-    // ---------- Внутренняя кухня ----------
-
-    /**
-     * Расстановка мин. Первая клетка (и её соседи) гарантированно без мин —
-     * это классическое поведение «первый клик всегда безопасен и открывает область».
-     */
     private void placeMines(int safeX, int safeY) {
         List<Integer> forbidden = new ArrayList<>();
         forbidden.add(safeY * width + safeX);
@@ -258,11 +242,6 @@ public final class MinesweeperBoard {
         }
         return n;
     }
-
-    /**
-     * Раскрытие области: BFS через очередь, без рекурсии.
-     * Открываем только пустые клетки; цифры открываются как «край» области.
-     */
     private void floodReveal(int startX, int startY) {
         Deque<int[]> queue = new ArrayDeque<>();
         queue.add(new int[]{startX, startY});
@@ -322,7 +301,6 @@ public final class MinesweeperBoard {
         return x >= 0 && x < width && y >= 0 && y < height;
     }
 
-    /** Соседи с учётом краёв — все 8 направлений. */
     private List<int[]> neighbors(int x, int y) {
         List<int[]> result = new ArrayList<>(8);
         for (int dy = -1; dy <= 1; dy++) {

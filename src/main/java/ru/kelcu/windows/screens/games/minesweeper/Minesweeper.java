@@ -3,25 +3,18 @@ package ru.kelcu.windows.screens.games.minesweeper;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import ru.kelcu.windows.Windows;
 import ru.kelcu.windows.screens.AbstractWindowedScreen;
-import ru.kelcu.windows.screens.options.ControlPanelScreen;
 import ru.kelcu.windows.utils.SoundUtils;
 import ru.kelcu.windows.utils.WinColors;
 import ru.kelcu.windows.utils.WindowUtils;
-import ru.kelcuprum.alinlib.AlinLib;
 import ru.kelcuprum.alinlib.gui.GuiUtils;
-import ru.kelcuprum.alinlib.gui.components.builder.button.ButtonBuilder;
-import ru.kelcuprum.alinlib.gui.components.buttons.Button;
 
 import static ru.kelcuprum.alinlib.gui.Colors.*;
 
@@ -34,7 +27,7 @@ public class Minesweeper extends AbstractWindowedScreen {
             case 2 -> Mode.Expert;
             default -> Mode.Beginner;
         };
-        this.board = new MinesweeperBoard(mode.width, mode.height, mode.mines, false);
+        this.board = new MinesweeperBoard(mode.width, mode.height, mode.mines, true);
     }
 
     public enum Mode {
@@ -55,7 +48,7 @@ public class Minesweeper extends AbstractWindowedScreen {
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", String.format("textures/minesweeper/%s.png", board.getPhase() == MinesweeperBoard.Phase.WON ? "won" : board.getPhase() == MinesweeperBoard.Phase.LOST ? "lose" : board.getPhase() == MinesweeperBoard.Phase.READY ? "wow" : "smile")), (width/2)-10, 10, 0, 0, 20, 20, 20, 20);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", String.format("textures/minesweeper/%s.png", board.getFace() == MinesweeperBoard.Face.WIN ? "won" : board.getFace() == MinesweeperBoard.Face.DEAD ? "lose" : board.getFace() == MinesweeperBoard.Face.SURPRISED ? "wow" : "smile")), (width/2)-10, 10, 0, 0, 20, 20, 20, 20);
         if((width/2)-10 < mouseX && mouseX < (width/2)+10 && 10 < mouseY && mouseY < 30) graphics.setTooltipForNextFrame(Component.translatable("minedows.minesweeper.reset"), mouseX, mouseY);
         int x = 10;
         int y = 40;
@@ -65,7 +58,7 @@ public class Minesweeper extends AbstractWindowedScreen {
 
                 if(cell.state != MinesweeperBoard.CellState.REVEALED) graphics.blitSprite(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", "button"), w, w, 0, 0, x+(w*i), y+(w*z), w, w, WinColors.getWindowColors()[2]);
                 else WindowUtils.welcomeToWhiteSpace(graphics, x+(w*i), y+(w*z), w, w);
-                if((board.getPhase() == MinesweeperBoard.Phase.LOST || board.getPhase() == MinesweeperBoard.Phase.WON) && cell.mine){
+                if(board.getPhase() == MinesweeperBoard.Phase.LOST && cell.mine){
                     graphics.blit(RenderPipelines.GUI_TEXTURED, GuiUtils.getResourceLocation("windows", "textures/minesweeper/mines.png"), x+(w*i), y+(w*z), 0, 0, w, w, w, w);
                 }
                 switch (cell.state){
@@ -97,7 +90,9 @@ public class Minesweeper extends AbstractWindowedScreen {
                 int y1 = y+(w*z);
                 if(x1 < event.x() && event.x() < x1+w && y1 < event.y() && event.y() < y1+w){
                     SoundUtils.click();
-                    if (event.input() == InputConstants.MOUSE_BUTTON_LEFT && board.pressCell(i, z)) board.reveal(i, z);
+                    MinesweeperBoard.Cell cell = board.getCell(i, z);
+                    if(cell.adjacentMines != 0 && cell.state == MinesweeperBoard.CellState.REVEALED) board.chord(i, z);
+                    else if (event.input() == InputConstants.MOUSE_BUTTON_LEFT && board.pressCell(i, z)) board.reveal(i, z);
                     else if (event.input() == InputConstants.MOUSE_BUTTON_RIGHT) board.cycleFlag(i, z);
                     if(board.getPhase() == MinesweeperBoard.Phase.LOST)
                         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.GENERIC_EXPLODE.value(), 0.8F, 0.25F));
@@ -106,23 +101,6 @@ public class Minesweeper extends AbstractWindowedScreen {
         }
         return b;
     }
-
-//    @Override
-//    public boolean keyPressed(KeyEvent event) {
-//        if(event.key() == InputConstants.KEY_C){
-//            int i = Windows.config.getNumber("minesweeper.mode", 0).intValue();
-//            i+=1;
-//            if(i==Mode.values().length) i = 0;
-//            Windows.config.setNumber("minesweeper.mode", i);
-//            Mode mode = switch (i){
-//                case 1 -> Mode.Intermediate;
-//                case 2 -> Mode.Expert;
-//                default -> Mode.Beginner;
-//            };
-//            this.board = new MinesweeperBoard(mode.width, mode.height, mode.mines, false);
-//        }
-//        return super.keyPressed(event);
-//    }
 
     @Override
     public void tick() {
