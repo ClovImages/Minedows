@@ -463,6 +463,8 @@ public class ExplorerScreen extends Screen {
         if (panel_scroller != null) panel_scroller.onScroll.accept(panel_scroller);
         if(lastDrives != File.listRoots().length){
             lastDrives = File.listRoots().length;
+            removeWidget(drives);
+            drives = null;
             rebuildWidgets();
         }
         super.tick();

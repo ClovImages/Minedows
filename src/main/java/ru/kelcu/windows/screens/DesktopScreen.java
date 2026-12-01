@@ -820,7 +820,7 @@ public class DesktopScreen extends Screen {
         }
         guiGraphics.text(Minecraft.getInstance().font, title, x +xTitle+ 6, y + 6, 0xFFFFFFFF, false);
         guiGraphics.pose().pushMatrix();
-        guiGraphics.enableScissor(x+3, y+(buttonY*2+buttonSize), x+width-3, y+height-3);
+        guiGraphics.enableScissor(x+3, y+19, x+width-3, y+height-3);
         guiGraphics.pose().translate(x+3, y+19);
 //        window.screen.renderWithTooltip(guiGraphics, mouseXforScreen, mouseYforScreen, tick);
         guiGraphics.nextStratum();
