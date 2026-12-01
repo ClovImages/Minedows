@@ -1,12 +1,12 @@
-- Добавлена тема Luna
-- Переписано получение цвета окна темы
-- Исправлен в некоторых местах рендер
-- Изменён дизайн панели управления
-- Реализован дизайн меню пуск под стилистику Windows XP
-- Добавлена поддержка .book файлов в Проводнике
-- Добавлено окно Выполнить, вызываемое с помощью CTRL+R
-- Добавлен Сапёр
-- Изменены обои "Безмятежность", автор арта: Tea_Rom
-- Добавлена тема и обои "Пиксельный Клевер" (Pixel Clover)
-- Исправлен рендер окон
-- Исправлен поведение левой панели проводника при подключении новых дисков
+- Added the Luna theme
+- Rewritten the code for retrieving the theme's window color
+- Fixed rendering issues in some places
+- Changed the control panel design
+- Implemented a Windows XP-style Start menu design
+- Added support for .book files in File Explorer
+- Added a Run dialog box, accessible via CTRL+R
+- Added Minesweeper
+- Updated the “Bliss” wallpaper, art by Tea_Rom
+- Added the “Pixel Clover” theme and wallpaper
+- Fixed window rendering
+- Fixed the behavior of the left pane in File Explorer when new drives are connected
