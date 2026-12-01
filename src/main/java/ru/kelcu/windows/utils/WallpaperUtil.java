@@ -25,13 +25,14 @@ import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class WallpaperUtil {
-    public static final WallpaperData CITY = new WallpaperData("city", Component.translatable("minedows.wallpaper.city"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/city.png"), 1920, 1080);
-    public static final WallpaperData SKY = new WallpaperData("sky", Component.translatable("minedows.wallpaper.sky"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/sky.png"), 1920, 1080);
-    public static final WallpaperData BLISS = new WallpaperData("bliss", Component.translatable("minedows.wallpaper.bliss"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/bliss.png"), 300, 241);
-    public static final WallpaperData FACTORY_TOWN = new WallpaperData("factory_town", Component.translatable("minedows.wallpaper.factory_town"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/factory_town.png"), 1751, 512);
-    public static final WallpaperData ERROR = new WallpaperData("error", Component.translatable("minedows.wallpaper.error"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/error.png"), 1920, 1080);
-    public static final WallpaperData THE_BALTIC = new WallpaperData("the_baltic", Component.translatable("minedows.wallpaper.the_baltic"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/the_baltic.png"), 2040, 1148);
-    public static final WallpaperData FLUFFY = new WallpaperData("fluffy_forever", Component.translatable("minedows.wallpaper.fluffy"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/fluffy.png"), 4080, 2296);
+    public static final WallpaperData CITY = new WallpaperData("city", Component.translatable("minedows.wallpaper.city"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/city.png"), 1920, 1080, null);
+    public static final WallpaperData SKY = new WallpaperData("sky", Component.translatable("minedows.wallpaper.sky"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/sky.png"), 1920, 1080, null);
+    public static final WallpaperData BLISS = new WallpaperData("bliss", Component.translatable("minedows.wallpaper.bliss"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/bliss.png"), 982, 655, "Tea_Rom");
+    public static final WallpaperData FACTORY_TOWN = new WallpaperData("factory_town", Component.translatable("minedows.wallpaper.factory_town"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/factory_town.png"), 1751, 512, "Кинома");
+    public static final WallpaperData ERROR = new WallpaperData("error", Component.translatable("minedows.wallpaper.error"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/error.png"), 1920, 1080, null);
+    public static final WallpaperData THE_BALTIC = new WallpaperData("the_baltic", Component.translatable("minedows.wallpaper.the_baltic"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/the_baltic.png"), 2040, 1148, null);
+    public static final WallpaperData PIXEL_CLOVER = new WallpaperData("pixel_clover", Component.translatable("minedows.theme.pixel_clovrer"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/pixel_clovrer.png"), 1920, 1080, null);
+    public static final WallpaperData FLUFFY = new WallpaperData("fluffy_forever", Component.translatable("minedows.wallpaper.fluffy"), GuiUtils.getResourceLocation("windows", "textures/wallpaper/fluffy.png"), 1920, 1080, null);
     public static Identifier location = GuiUtils.getResourceLocation("minedows", "wallpaper");
     public static int width = 0;
     public static int height = 0;
@@ -72,6 +73,7 @@ public class WallpaperUtil {
         registerWallpaper(THE_BALTIC);
         registerWallpaper(SKY);
         registerWallpaper(BLISS);
+        registerWallpaper(PIXEL_CLOVER);
         registerWallpaper(FACTORY_TOWN);
         registerWallpaper(ERROR);
     }
@@ -151,6 +153,6 @@ public class WallpaperUtil {
     }
 
 
-    public record WallpaperData(String id, Component name, Identifier location, int width, int height){};
+    public record WallpaperData(String id, Component name, Identifier location, int width, int height, String author){};
     public record FiledWallpaperData(File file, Identifier location, int width, int height){}
 }

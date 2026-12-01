@@ -37,6 +37,7 @@ public class ThemeManager {
         registerTheme(new Theme(null, "default", Component.translatable("minedows.theme.default"),0xFFcbcbcb, 0xFFcbcbcb, -16777088, -14644786, -14644786, -16777088, false, -1, false));
         registerTheme(new Theme(null, "dark", Component.translatable("minedows.theme.dark"),0xff1e1e1e, 0xff0f6573, -16777088, -14644786, -14644786, -16777088, false, -1, false));
         registerTheme(new Theme(null, "city", Component.translatable("minedows.theme.city"),0xff0e1835, 0xff0f6573, 0xff65ceb7, 0xff0f6573, 0xff0f6573, 0xff65ceb7, false, -1, false));
+        registerTheme(new Theme(null, "pixel_clovrer", Component.translatable("minedows.theme.pixel_clovrer"),0xffA9C296, 0xffA9C69D, 0xff90998B, 0xff919C92, 0xff919C92, 0xff90998B, false, -1, true));
         registerTheme(new Theme(null, "sky", Component.translatable("minedows.theme.sky"),0xff4c1e7e, 0xffa745ff, 0xffa13eff, 0xfff3b8ff, 0xffa13eff, 0xfff3b8ff, false, -1, false));
         registerTheme(new Theme(null, "catppuccin_mocha", Component.translatable("minedows.theme.catppuccin_mocha"),0xff1e1e2e, 0xff313244, 0xff585b70, 0xff6c7086, 0xff6c7086, 0xff585b70, false, -1, false));
         registerTheme(new Theme(null, "luna", Component.translatable("minedows.theme.luna"),0xff255fdc, 0xff6696FE, -16777088, -14644786, -14644786, -16777088, false, -1, true));

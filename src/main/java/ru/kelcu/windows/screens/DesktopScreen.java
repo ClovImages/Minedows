@@ -1224,8 +1224,8 @@ public class DesktopScreen extends Screen {
                 xA-=taskbarSize;
             }
         }
-        int yS = height - (taskbarSize-3) - startMenuHeight-30;
         int ex = Windows.config.getBoolean("ENABLE_CLASSIC_STYLE", false) ? 0 : 30;
+        int yS = height - (taskbarSize-3) - startMenuHeight - ex;
         if(startMenuShowed && 0 < d && d < startMenuWidth && yS < e && e < yS+startMenuHeight+ex){
             HashMap<String, ArrayList<Action>> categories = getActionsMainMenu();
             HashMap<String, ArrayList<Action>> apps = getAppsActionMainMenu();

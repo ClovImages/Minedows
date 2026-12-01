@@ -145,6 +145,8 @@
   "minedows.themes.editor": "Редактор тем",
   "minedows.themes.editor.create": "Создать тему",
 
+  "minedows.wallpaper.author": "Автор: %s",
+
 
   "minedows.activate": "§lАктивируйте Minecraft§r",
   "minedows.activate.description": "Купите игру на minecraft.net или в PWGood Store!",

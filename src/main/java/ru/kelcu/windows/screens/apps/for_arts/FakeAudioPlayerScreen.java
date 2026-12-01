@@ -23,9 +23,9 @@ public class FakeAudioPlayerScreen extends Screen {
         graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("windows", "textures/audio_player/icon.png"), x, y, 0, 0, img_width, img_width, img_width, img_width);
         x+=(img_width+20);
         y = (img_width/2) - (((font.lineHeight*3) + 15) / 2);
-        graphics.text(font, Component.empty().append(Component.translatable("minedows.audio_player.fake_title")).setStyle(Style.EMPTY.withBold(true)), x, y, WinColors.getTextColorWithMainColor());
+        graphics.text(font, Component.empty().append(Windows.config.getString("art.audio_player.title", "Unknown title")).setStyle(Style.EMPTY.withBold(true)), x, y, WinColors.getTextColorWithMainColor());
         y+= (font.lineHeight+5);
-        graphics.text(font, Component.translatable("minedows.audio_player.fake_author"), x, y, WinColors.getTextColorWithMainColor());
+        graphics.text(font, Windows.config.getString("art.audio_player.author", "Unknown author"), x, y, WinColors.getTextColorWithMainColor());
         y+= (font.lineHeight+10);
         long time = Windows.config.getNumber("art.audio_player.time", 300000).longValue();
         long cTime = (long) (time * value);

@@ -141,11 +141,13 @@
   "minedows.theme.sky": "Sky",
   "minedows.theme.catppuccin_mocha": "Catppuccin Mocha",
   "minedows.theme.luna": "Luna",
+  "minedows.theme.pixel_clovrer": "Pixel Clover",
   "minedows.theme.user": "Custom Theme",
 
   "minedows.themes.editor": "Theme editor",
   "minedows.themes.editor.create": "Create theme",
 
+  "minedows.wallpaper.author": "Author: %s",
   "minedows.wallpaper.city": "Urban environment",
   "minedows.wallpaper.the_baltic": "The Baltic",
   "minedows.wallpaper.sky": "Sky",

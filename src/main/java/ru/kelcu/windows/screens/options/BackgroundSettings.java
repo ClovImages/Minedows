@@ -149,6 +149,7 @@ public class BackgroundSettings extends Screen {
             })
                     .setIcon(Identifier.fromNamespaceAndPath("windows", "textures/start/icons/image.png"))
                     .setCentered(false)
+                    .setDescription(wallpaperData.author() != null ? Component.translatable("minedows.wallpaper.author", wallpaperData.author()) : null)
                     .setSize(((width-40)/2), 16)
                     .setPosition(x+15, y)
                     .setStyle(airStyle)
